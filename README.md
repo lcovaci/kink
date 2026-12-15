@@ -605,3 +605,25 @@ crossover gives the steps near `W ~ 1.8` and `2.6 nm` at intermediate
 `S_low = +0.15 ... +0.91`, the positive one `-0.49 ... +0.24`), and
 inner `|v_F|` grows with W for `Delta0 >= 0.45 eV`, with
 `0.5-0.6 x 10^6 m/s` at `W = 3 nm`.
+
+**Magnetic exchange and valley degeneracy (kink-antikink filter).**
+`kink_magnetic_exchange.py` adds an out-of-plane exchange
+`H = Delta(y) s_z` to the best 200-chain kink-antikink configuration,
+with profiles: uniform Zeeman, top-layer only, layer-antisymmetric,
+sublattice-selective (A vs B), low-energy-orbital (A1 vs B2),
+wall-localized, and sign-changing across the domain.  It also tests an
+in-plane spin-flip exchange `t_ex s_x/s_y` on all sites or the top layer
+only.  Full results are in `MAGNETIC_EXCHANGE_REPORT.md` (figures
+`blg_ribbon_kink_magnetic_exchange_{zeeman,inplane,dispersion}.png`).
+Key results: a spin-only exchange (uniform Zeeman, top-layer, wall)
+transfers spin splitting from K' to K (`ds(K') - ds(K) = -2 ds0`),
+whereas a sublattice-selective exchange transfers it the other way
+(`+2 ds0`): at 4 meV, `ds(K)=0.34` and `ds(K')=6.21 meV` versus
+`10.94/5.06` for the uniform case.  The Kramers-pair centroid stays
+degenerate to <0.4 meV up to 32 meV exchange because `m tau_z s_z` is
+traceless in spin and valley - the valley-odd effect is a
+redistribution of the spin splitting, not a rigid K/K' shift.  Wall
+weight stays 0.56 and edge weight <1e-3 up to ~16 meV.  In-plane
+exchange rotates the spin axis and quenches `<s_z>` for
+`t_ex >= 2 meV` (purity 1 -> 0), while the top-layer-only in-plane term
+does not couple to the near-gap pair.

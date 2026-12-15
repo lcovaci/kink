@@ -55,12 +55,15 @@ def build(
     edge_potential=0.0,
     edge_width=1.0,
     modifiers=(),
+    lattice=None,
 ):
     """Ribbon model with optional mass profile, edge potential and extra
     pybinding onsite modifiers (e.g. gates).  Mirrors
-    ``blg_ribbon_model.build_model`` but accepts arbitrary modifiers."""
+    ``blg_ribbon_model.build_model`` but accepts arbitrary modifiers.
+    ``lattice`` can be a pre-built (and possibly modified) lattice, e.g.
+    one with extra onsite spin-flip hoppings."""
     params = dict(blg.PARAMS if params is None else params)
-    lat = blg.build_lattice(params)
+    lat = blg.build_lattice(params) if lattice is None else lattice
     shape = pb.primitive(1, n_chains)
     sym = pb.translational_symmetry(a1=True, a2=False)
     base = pb.Model(lat, shape, sym)
