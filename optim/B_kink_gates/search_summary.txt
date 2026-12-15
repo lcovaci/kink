@@ -1,0 +1,67 @@
+55 configurations, runtime 54 s
+
+=== ranked by score ===
+   10.136  n150_w0.5_Ve0.4_ew1_Vg100_dV100_top_F50                                  score=10.136 ds=19.628 gds=0.630 Pk=0.255 Pe=0.123 valley=1.00
+    0.620  n150_w0.5_Ve0.4_ew1_Vg50_dV100_sym_F0                                    score=0.620 ds=0.623 gds=0.623 Pk=0.563 Pe=0.002 valley=1.00
+    0.588  n150_w0.5_Ve0.4_ew1_Vg25_dV50_sym_F0                                     score=0.588 ds=0.592 gds=0.592 Pk=0.534 Pe=0.003 valley=1.00
+    0.575  n200_w0.5_Ve0.4_ew1_Vg100_dV100_sym_F0                                   score=0.575 ds=0.577 gds=0.577 Pk=0.657 Pe=0.000 valley=1.00
+    0.575  n150_w0.5_Ve0.8_ew1_Vg50_dV50_sym_F0                                     score=0.575 ds=0.579 gds=0.579 Pk=0.590 Pe=0.003 valley=1.00
+    0.574  n150_w0.5_Ve0.4_ew1_Vg50_dV50_sym_F0                                     score=0.574 ds=0.577 gds=0.577 Pk=0.594 Pe=0.002 valley=1.00
+    0.571  n200_w0.5_Ve0.4_ew1_Vg50_dV50_sym_F0                                     score=0.571 ds=0.573 gds=0.573 Pk=0.595 Pe=0.000 valley=1.00
+    0.571  n150_w0.5_Ve0.8_ew1_Vg100_dV100_sym_F0                                   score=0.571 ds=0.576 gds=0.576 Pk=0.658 Pe=0.004 valley=1.00
+    0.560  n150_w2_Ve0.4_ew1_Vg50_dV50_sym_F0                                       score=0.560 ds=0.562 gds=0.562 Pk=0.594 Pe=0.001 valley=1.00
+    0.544  n150_w0.5_Ve0.4_ew1_Vg100_dV50_sym_F0                                    score=0.544 ds=0.547 gds=0.547 Pk=0.676 Pe=0.001 valley=1.00
+
+=== ranked by ds_K ===
+   19.628  n150_w0.5_Ve0.4_ew1_Vg100_dV100_top_F50                                  score=10.136 ds=19.628 gds=0.630 Pk=0.255 Pe=0.123 valley=1.00
+    0.623  n150_w0.5_Ve0.4_ew1_Vg50_dV100_sym_F0                                    score=0.620 ds=0.623 gds=0.623 Pk=0.563 Pe=0.002 valley=1.00
+    0.592  n150_w0.5_Ve0.4_ew1_Vg25_dV50_sym_F0                                     score=0.588 ds=0.592 gds=0.592 Pk=0.534 Pe=0.003 valley=1.00
+    0.579  n150_w0.5_Ve0.8_ew1_Vg50_dV50_sym_F0                                     score=0.575 ds=0.579 gds=0.579 Pk=0.590 Pe=0.003 valley=1.00
+    0.577  n150_w0.5_Ve0.4_ew1_Vg50_dV50_sym_F0                                     score=0.574 ds=0.577 gds=0.577 Pk=0.594 Pe=0.002 valley=1.00
+    0.577  n200_w0.5_Ve0.4_ew1_Vg100_dV100_sym_F0                                   score=0.575 ds=0.577 gds=0.577 Pk=0.657 Pe=0.000 valley=1.00
+    0.576  n150_w0.5_Ve0.8_ew1_Vg100_dV100_sym_F0                                   score=0.571 ds=0.576 gds=0.576 Pk=0.658 Pe=0.004 valley=1.00
+    0.573  n200_w0.5_Ve0.4_ew1_Vg50_dV50_sym_F0                                     score=0.571 ds=0.573 gds=0.573 Pk=0.595 Pe=0.000 valley=1.00
+    0.572  n150_w2_Ve0.4_ew1_Vg50_dV0_sym_F50                                       score=0.263 ds=0.572 gds=0.572 Pk=0.206 Pe=0.125 valley=1.00
+    0.565  n150_w0.5_Ve0.4_ew1_Vg50_dV0_sym_F50                                     score=0.255 ds=0.565 gds=0.565 Pk=0.199 Pe=0.125 valley=1.00
+
+=== ranked by gds_K ===
+    0.630  n150_w0.5_Ve0.4_ew1_Vg100_dV100_top_F50                                  score=10.136 ds=19.628 gds=0.630 Pk=0.255 Pe=0.123 valley=1.00
+    0.623  n150_w0.5_Ve0.4_ew1_Vg50_dV100_sym_F0                                    score=0.620 ds=0.623 gds=0.623 Pk=0.563 Pe=0.002 valley=1.00
+    0.592  n150_w0.5_Ve0.4_ew1_Vg25_dV50_sym_F0                                     score=0.588 ds=0.592 gds=0.592 Pk=0.534 Pe=0.003 valley=1.00
+    0.579  n150_w0.5_Ve0.8_ew1_Vg50_dV50_sym_F0                                     score=0.575 ds=0.579 gds=0.579 Pk=0.590 Pe=0.003 valley=1.00
+    0.577  n150_w0.5_Ve0.4_ew1_Vg50_dV50_sym_F0                                     score=0.574 ds=0.577 gds=0.577 Pk=0.594 Pe=0.002 valley=1.00
+    0.577  n200_w0.5_Ve0.4_ew1_Vg100_dV100_sym_F0                                   score=0.575 ds=0.577 gds=0.577 Pk=0.657 Pe=0.000 valley=1.00
+    0.576  n150_w0.5_Ve0.8_ew1_Vg100_dV100_sym_F0                                   score=0.571 ds=0.576 gds=0.576 Pk=0.658 Pe=0.004 valley=1.00
+    0.573  n200_w0.5_Ve0.4_ew1_Vg50_dV50_sym_F0                                     score=0.571 ds=0.573 gds=0.573 Pk=0.595 Pe=0.000 valley=1.00
+    0.572  n150_w2_Ve0.4_ew1_Vg50_dV0_sym_F50                                       score=0.263 ds=0.572 gds=0.572 Pk=0.206 Pe=0.125 valley=1.00
+    0.565  n150_w0.5_Ve0.4_ew1_Vg50_dV0_sym_F50                                     score=0.255 ds=0.565 gds=0.565 Pk=0.199 Pe=0.125 valley=1.00
+
+=== ranked by Pkink_K ===
+    0.683  n150_w0.5_Ve0.4_ew1_Vg100_dV100_top_F0                                   score=0.486 ds=0.490 gds=0.490 Pk=0.683 Pe=0.002 valley=1.00
+    0.681  n150_w2_Ve0.4_ew1_Vg100_dV100_top_F0                                     score=0.481 ds=0.484 gds=0.484 Pk=0.681 Pe=0.001 valley=1.00
+    0.680  n150_w0.5_Ve0.4_ew1_Vg100_dV50_top_F0                                    score=0.491 ds=0.494 gds=0.494 Pk=0.680 Pe=0.002 valley=1.00
+    0.676  n150_w0.5_Ve0.4_ew1_Vg100_dV50_sym_F0                                    score=0.544 ds=0.547 gds=0.547 Pk=0.676 Pe=0.001 valley=1.00
+    0.675  n150_w0.5_Ve0.4_ew1_Vg100_dV25_top_F0                                    score=0.494 ds=0.497 gds=0.497 Pk=0.675 Pe=0.001 valley=1.00
+    0.671  n150_w0.5_Ve0.8_ew1_Vg100_dV100_top_F0                                   score=0.485 ds=0.491 gds=0.491 Pk=0.671 Pe=0.005 valley=1.00
+    0.670  n150_w2_Ve0.4_ew1_Vg100_dV50_sym_F0                                      score=0.535 ds=0.538 gds=0.538 Pk=0.670 Pe=0.001 valley=1.00
+    0.669  n150_w0.5_Ve0.4_ew1_Vg100_dV0_sym_F0                                     score=0.498 ds=0.501 gds=0.501 Pk=0.669 Pe=0.001 valley=1.00
+    0.663  n150_w0.5_Ve0.4_ew2_Vg100_dV100_top_F0                                   score=0.478 ds=0.486 gds=0.486 Pk=0.663 Pe=0.008 valley=1.00
+    0.658  n150_w0.5_Ve0.8_ew1_Vg100_dV100_sym_F0                                   score=0.571 ds=0.576 gds=0.576 Pk=0.658 Pe=0.004 valley=1.00
+
+=== ranked by Pedge_K ===
+    0.000  n200_w0.5_Ve0.4_ew1_Vg50_dV50_sym_F0                                     score=0.571 ds=0.573 gds=0.573 Pk=0.595 Pe=0.000 valley=1.00
+    0.000  n200_w0.5_Ve0.4_ew1_Vg50_dV0_sym_F0                                      score=0.499 ds=0.501 gds=0.501 Pk=0.591 Pe=0.000 valley=1.00
+    0.000  n200_w0.5_Ve0.4_ew1_Vg100_dV100_sym_F0                                   score=0.575 ds=0.577 gds=0.577 Pk=0.657 Pe=0.000 valley=1.00
+    0.001  n150_w2_Ve0.4_ew1_Vg100_dV50_sym_F0                                      score=0.535 ds=0.538 gds=0.538 Pk=0.670 Pe=0.001 valley=1.00
+    0.001  n150_w0.5_Ve0.2_ew1_Vg50_dV50_top_F0                                     score=0.481 ds=0.483 gds=0.483 Pk=0.614 Pe=0.001 valley=1.00
+    0.001  n150_w0.5_Ve0.2_ew2_Vg50_dV0_sym_F0                                      score=0.499 ds=0.501 gds=0.501 Pk=0.589 Pe=0.001 valley=1.00
+    0.001  n150_w2_Ve0.4_ew1_Vg50_dV50_top_F0                                       score=0.480 ds=0.482 gds=0.482 Pk=0.609 Pe=0.001 valley=1.00
+    0.001  n150_w0.5_Ve0.4_ew1_Vg50_dV25_top_F0                                     score=0.489 ds=0.492 gds=0.492 Pk=0.601 Pe=0.001 valley=1.00
+    0.001  n150_w0.5_Ve0.4_ew1_Vg50_dV50_top_F0                                     score=0.481 ds=0.484 gds=0.484 Pk=0.613 Pe=0.001 valley=1.00
+    0.001  n150_w1_Ve0.4_ew1_Vg50_dV0_sym_F0                                        score=0.499 ds=0.501 gds=0.501 Pk=0.590 Pe=0.001 valley=1.00
+
+=== official metric says ds_K > 2*lambda_sv = 1 meV ===
+ds=19.628  n150_w0.5_Ve0.4_ew1_Vg100_dV100_top_F50                                  Pk=0.255 Pe=0.123 score=10.136 genuine=False (gds=0.630)
+
+=== genuine Kramers pairs with gds_K > 1 meV ===
+(none)
