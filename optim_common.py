@@ -110,16 +110,27 @@ def analyze(
     edge_half=2.0,
     y0=None,
     extra_masks=None,
+    kink_centers=None,
 ):
     """Diagonalize at each k and return per-k state data within |E|<=e_max.
 
     Returns a list of dicts with k, E, S (=<s_z>), Pkink, Pedge and the
     weights of any ``extra_masks`` (dict name -> boolean site mask).
+
+    ``kink_centers`` optionally gives a list of wall positions; the wall
+    mask is then the union of ``|y - yc| < kink_half`` over the centres
+    (use this for kink-antikink geometries with walls separated by more
+    than ``kink_half``).  By default the mask is ``|y - y0| < kink_half``.
     """
     names, y, layer, up = blg.site_data(model, lat)
     if y0 is None:
         y0 = 0.5 * (y.min() + y.max())
-    kink = np.abs(y - y0) < kink_half
+    if kink_centers is None:
+        kink = np.abs(y - y0) < kink_half
+    else:
+        kink = np.zeros(len(y), dtype=bool)
+        for yc in kink_centers:
+            kink |= np.abs(y - yc) < kink_half
     edge = (y < y.min() + edge_half) | (y > y.max() - edge_half)
     extra_masks = dict(extra_masks or {})
 

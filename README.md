@@ -40,6 +40,10 @@ zigzag-periodic geometry.
 blg_ribbon_model.py          shared lattice, model, analysis routines
 gpu_solver.py                batched Torch GPU eigensolver (complex128)
 gpu_solver_test.py           accuracy + benchmark of the GPU solver
+layered_model.py             layer-resolved SOC lattice + wall-doublet finder
+layer_soc_exchange_*.py      top-layer exchange + bottom-layer SOC study
+layer_soc_exchange_*.png/.json/.csv  scan, optimization and dispersion outputs
+LAYER_SOC_EXCHANGE_REPORT.md summary of the layer-selective filter study
 proximitized_blg_ribbon.py   original pristine + kink demonstration
 blg_ribbon_bands.png         pristine bands and spin-resolved K/K' zooms
 blg_ribbon_kink_interface.png  original kink figure (w = 0.05 nm)
@@ -627,3 +631,30 @@ weight stays 0.56 and edge weight <1e-3 up to ~16 meV.  In-plane
 exchange rotates the spin axis and quenches `<s_z>` for
 `t_ex >= 2 meV` (purity 1 -> 0), while the top-layer-only in-plane term
 does not couple to the near-gap pair.
+
+
+**Layer-selective exchange/SOC valley filter.**  `layered_model.py`
+extends the lattice with per-layer `lambda_int`, `lambda_SV` and
+`lambda_R`, and provides `select_wall_doublet`; with the defaults it
+reproduces the original Hamiltonian exactly.  `layer_soc_exchange_*.py`
+study the configuration with magnetic exchange only in the top layer
+and SOC only in the bottom layer, at 200 chains.  Full results in
+`LAYER_SOC_EXCHANGE_REPORT.md`.  Key results: bottom-layer `lambda_SV`
+sets the zero-field wall splitting `ds0 = 0.525 lambda_SV_bottom` meV
+(wall state 74% top layer, 26% bottom), and the top-layer exchange
+transfers it between valleys, `ds(K)=ds0+2 w_top Delta_Z`,
+`ds(K')=|ds0-2 w_top Delta_Z|`.  Tuning `Delta_Z* = ds0/(2 w_top)`
+cancels the splitting in one valley while the other reaches `2 ds0`;
+e.g. at `lambda_SV_bottom=10 meV`, `Delta_Z=3.5 meV`, `Delta0=0.2`,
+`W=4 nm`: ds(K)=10.41, ds(K')=0.09 meV, purity 1, P_wall 0.80.  The
+sign of `lambda_SV` or `Delta_Z` selects which valley is split.
+Geometry optimization (Delta0=0.4 eV, W=6 nm, w=0.5 nm, lambda_SV=10
+meV, Delta_Z=11.32 meV) gives the best filter: ds(K)=21.24 meV,
+ds(K')=0.01 meV (ratio 4e-4), purity 1.00, P_wall 0.92, P_edge<1e-3,
+centroid split 0.18 meV (`layer_soc_exchange_final_dispersion.png`).
+lambda_R_bottom and lambda_int_bottom are negligible; nonzero Rashba
+mixes spins at the cancellation crossing, so lambda_R_bottom=0 keeps
+purity exact.  The layer separation does not create a new valley-odd
+term: the K/K' asymmetry follows the same spin-transfer law as a
+uniform exchange with the layer weight setting the efficiency; the
+rigid valley splitting stays small (<~1 meV for Delta_Z<=16 meV).
