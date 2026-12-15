@@ -676,20 +676,24 @@ states (colored, sized by wall weight) with edge/bulk states in faint
 gray.
 
 
-**Interlayer-potential kink-antikink (gap 0.2 eV).**  Replaces the
-staggered mass Delta(y) by an interlayer potential profile
+**Interlayer-potential kink-antikink (true gap 0.2 eV) + edge mass.**
+Replaces the staggered mass Delta(y) by an interlayer potential profile
 U(y) = U0[tanh((y-y0+W/2)/w)-tanh((y-y0-W/2)/w)-1], top layer +U/2,
 bottom -U/2, domains of opposite layer polarization (+U0/-U0), no
-staggered mass.  At K the bulk gap equals U0 - lambda_SV_bottom, so
-U0 = 0.2 eV + lambda_SV_bottom keeps the physical gap at 0.2 eV (2D
-bulk: valence -95 meV, conduction +105 meV at U0=0.21 eV and
-lambda_SV=10 meV).  The wall doublets are layer-balanced (w_top=0.50 at
-W=6, 0.43 at W=8) and more extended than in the mass kink (P_wall=0.67
-at W=8, 0.78 at W=6).  With top-layer exchange and bottom-layer SOC
-(lambda_SV=10 meV, 200 chains), the tuned optimum is W=8 nm, w=1.0 nm,
-Delta_Z=13.41 meV: ds(K)=22.88 meV, ds(K'')=0.06 meV (ratio 0.003),
-purity 1.00, P_wall 0.67, P_edge 0.002, centroid split 0.24 meV;
-W=6 nm, w=0.5 nm, Delta_Z=9.84 meV gives ds=19.85/0.04 meV with
-P_wall=0.78.  Details and dispersion in `INTERLAYER_KINK_REPORT.md`,
-`interlayer_kink_dispersion.png`.  Wall states occupy |E|<0.1 eV;
-bulk continuum starts at the dashed 0.2 eV gap edges.
+bulk staggered mass.  The direct gap at K is U0 - lambda_SV_bottom, but
+gamma3 trigonal warping makes the global gap smaller: at U0=0.21,
+lambda_SV=10 meV the global gap is 160 meV (band edges -70.6/+89.5
+meV).  The true 0.2 eV gap is obtained at U0=0.29 eV (global band
+edges -89.1/+111.2 meV, gap 200.3 meV, 2D 8-band scan).  With top-layer
+exchange and bottom-layer SOC (lambda_SV=10 meV, W=8 nm, w=1 nm,
+200 chains) the retuned exchange is Delta_Z=14.40 meV and gives
+ds(K)=23.59 meV, ds(K')=0.001 meV, purity 1.00, P_wall 0.69,
+centroid split 0.42 meV.  An armchair-edge staggered mass
+`edge_mass` (A -m/2, B +m/2 in the outer `edge_width`; negative m
+means A +|m|/2, B -|m|/2) removes the armchair edge states from the
+gap: at the true-gap configuration m=-3 eV over 1 nm gives zero edge
+states in the true gap over the whole q range (m=0: 78; positive m
+enhances them; the wall doublet is unchanged).  Final clean dispersion:
+`interlayer_kink_clean_dispersion.png`; edge-mass scan:
+`interlayer_kink_edge_mass_clean_scan.png`; details in
+`INTERLAYER_KINK_REPORT.md`.

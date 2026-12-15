@@ -57,9 +57,35 @@ def geometry_y0(n=N_CHAINS):
     return 0.5 * (m0.system.y.min() + m0.system.y.max())
 
 
+def geometry_extent(n=N_CHAINS):
+    m0, _ = oc.build(n)
+    ymin, ymax = m0.system.y.min(), m0.system.y.max()
+    return ymin, ymax, 0.5 * (ymin + ymax)
+
+
+def edge_mass_modifier(edge_mass, ymin, ymax, edge_width):
+    """Large staggered mass at the two armchair (non-periodic) edges.
+
+    A sites get -edge_mass/2, B sites +edge_mass/2 inside the outer
+    `edge_width` nanometres, pushing the armchair edge states out of the
+    Dirac-point energy window without affecting the wall states.
+    """
+    @pb.onsite_energy_modifier
+    def edge_mass_mod(energy, y, sub_id):
+        name = str(sub_id)
+        edge = (y < ymin + edge_width) | (y > ymax - edge_width)
+        if name.startswith("A"):
+            energy -= edge_mass / 2.0 * edge
+        elif name.startswith("B"):
+            energy += edge_mass / 2.0 * edge
+        return energy
+
+    return edge_mass_mod
+
+
 def build_model(lsv_mev, W=6.0, w=0.5, dz_mev=0.0, lr_mev=0.0,
                 lint_mev=0.02, edge_pot=0.4, n=N_CHAINS, y0=None,
-                U0=None):
+                U0=None, edge_mass=0.0, edge_width=1.0):
     """Interlayer-potential kink-antikink, top exchange, bottom SOC."""
     if y0 is None:
         y0 = geometry_y0(n)
@@ -73,6 +99,9 @@ def build_model(lsv_mev, W=6.0, w=0.5, dz_mev=0.0, lr_mev=0.0,
     mods = [interlayer_kink_modifier(U0, y0, W, w)]
     if dz_mev:
         mods.append(lm.exchange_modifier(dz_mev * 1e-3, "top"))
+    if edge_mass:
+        ymin, ymax, _ = geometry_extent(n)
+        mods.append(edge_mass_modifier(edge_mass, ymin, ymax, edge_width))
     model, lat = oc.build(
         n, mass_profile=None, edge_potential=edge_pot, edge_width=1.0,
         modifiers=mods, lattice=lat,
@@ -81,10 +110,12 @@ def build_model(lsv_mev, W=6.0, w=0.5, dz_mev=0.0, lr_mev=0.0,
 
 
 def evaluate(lsv_mev, W=6.0, w=0.5, dz_mev=0.0, device="cuda:1",
-             n=N_CHAINS, edge_pot=0.4, lr_mev=0.0):
+             n=N_CHAINS, edge_pot=0.4, lr_mev=0.0, edge_mass=0.0,
+             edge_width=1.0):
     """Strict wall-doublet metrics at K and K' for the interlayer kink."""
     model, lat, y0 = build_model(lsv_mev, W, w, dz_mev, lr_mev=lr_mev,
-                                 edge_pot=edge_pot, n=n)
+                                 edge_pot=edge_pot, n=n, edge_mass=edge_mass,
+                                 edge_width=edge_width)
     names, y, layer, up = blg.site_data(model, lat)
     top = np.array(layer, dtype=bool)
     extra = {"Ptop": top}
