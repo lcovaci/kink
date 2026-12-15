@@ -43,6 +43,7 @@ gpu_solver_test.py           accuracy + benchmark of the GPU solver
 layered_model.py             layer-resolved SOC lattice + wall-doublet finder
 layer_soc_exchange_*.py      top-layer exchange + bottom-layer SOC study
 layer_soc_exchange_*.png/.json/.csv  scan, optimization and dispersion outputs
+layer_soc_exchange_clean_dispersion.py  wall-only cleaned dispersion figure
 LAYER_SOC_EXCHANGE_REPORT.md summary of the layer-selective filter study
 proximitized_blg_ribbon.py   original pristine + kink demonstration
 blg_ribbon_bands.png         pristine bands and spin-resolved K/K' zooms
@@ -658,3 +659,15 @@ purity exact.  The layer separation does not create a new valley-odd
 term: the K/K' asymmetry follows the same spin-transfer law as a
 uniform exchange with the layer weight setting the efficiency; the
 rigid valley splitting stays small (<~1 meV for Delta_Z<=16 meV).
+
+
+**Background lines in the dispersion figures.**  The small dots are
+non-wall eigenstates in |E|<=0.2 eV: armchair-edge states (steep linear
+branches crossing the gap, P_edge up to 0.8, all non-wall states with
+|E|<0.1 eV) and bulk-continuum states only near the window edges
+|E|>=0.15-0.2 eV (2D bulk gap ~0.18-0.24 eV for uniform Delta=0.4 eV;
+no bulk states in the gap).  They are physical finite-ribbon states;
+the edge potential shifts the edge band but does not empty the window.
+`layer_soc_exchange_final_dispersion_clean.png` shows only the wall
+states (colored, sized by wall weight) with edge/bulk states in faint
+gray.

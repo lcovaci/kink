@@ -146,7 +146,40 @@ top-layer exchange Delta_Z=11.32 meV
 Full dispersion: `layer_soc_exchange_final_dispersion.png` / `_data.npz`
 (q in [-0.4, 0.4] nm^-1, both valleys): at K the large-marker wall
 branches are split by ~21 meV, while at K' they are degenerate at the
-same centroid.  The tuned reference dispersion (`Delta0=0.2`, `W=4`,
+same centroid.  A cleaned version with non-wall states suppressed is
+`layer_soc_exchange_final_dispersion_clean.png`
+(`layer_soc_exchange_clean_dispersion.py`).
+
+### Background states in the dispersion plot
+
+The small dots in the original dispersion figure are all non-wall
+eigenstates inside |E| <= 0.2 eV.  Classifying them by their weight:
+
+* **Armchair-edge states** (`P_edge > 0.3`, `P_wall ~ 0`): they form the
+  steep linearly dispersing lines crossing the gap.  They make up
+  essentially all non-wall states with |E| < 0.1 eV (144 per valley
+  over the q range) and 244 per valley inside the window.  They are not
+  bulk states and are not removed by the edge potential: increasing
+  `V_edge` from 0.4 to 2.0 eV shifts the edge band but its bandwidth
+  (~0.4 eV) still leaves branches inside |E| <= 0.2 eV.  The wall
+  doublet metrics are unchanged by V_edge (ds(K)=21.24, ds(K')=0.01
+  meV; P_wall=0.92) and edge states only weakly hybridize with the wall
+  states (minimum wall-edge separation ~0.01 meV at some q).
+* **Bulk continuum** (`P_wall`, `P_edge` both small, weight in the
+  domains): only enters near the top/bottom of the window,
+  |E| >= 0.15-0.2 eV (150 states at K, 120 at K').  A 2D bulk
+  calculation with uniform Delta = +-0.4 eV gives a bulk gap of
+  |E| ~ 0.18-0.24 eV, so there are **no bulk states in the gap** and in
+  particular none with |E| < 0.1 eV.
+
+The background is therefore physical (a finite ribbon has edge states
+and a bulk continuum) and not an artifact, but it is not part of the
+wall filter.  For a filter figure the right presentation is either to
+hide non-wall states (`P_wall < 0.3`) or draw them faintly, as in the
+cleaned figure; one can also restrict the plot to the gap region.  At
+the tuned energy E ~ -75 meV the wall doublet is well separated from
+the edge states at q ~ 0 (the edge branches at q=0 sit at +17/+39 and
+-178/-156 meV for V_edge=0.4).  The tuned reference dispersion (`Delta0=0.2`, `W=4`,
 `lambda_SV=10`, `Delta_Z=3.5`) is also saved
 (`layer_soc_exchange_tuned_dispersion.png`).  The asymmetry scales
 linearly with `lambda_SV_bottom`: at delta0=0.4, W=6 the tuned asym is
