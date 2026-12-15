@@ -1,0 +1,22 @@
+saved interlayer_kink_schematic.png
+K lo: E=-75.569 meV S=-1.000 Pk=0.698 Pe=0.0005 Ptop=0.40
+K hi: E=-51.979 meV S=+1.000 Pk=0.691 Pe=0.0006 Ptop=0.41
+Kp lo: E=-63.351 meV S=+1.000 Pk=0.673 Pe=0.0008 Ptop=0.45
+Kp hi: E=-63.349 meV S=-1.000 Pk=0.710 Pe=0.0004 Ptop=0.38
+edge state (m_edge=0, K): E=+75.226 meV S=-1.00 Pk=0.084 Pe2=0.377 Pe5=0.705
+edge-localized states in final model (K, |E| closest to 0):
+  E=-203.7 meV Pe5=0.42 S=+1.00
+  E=-227.7 meV Pe5=0.43 S=+1.00
+  E=-228.5 meV Pe5=0.41 S=-1.00
+  E=+246.1 meV Pe5=0.33 S=-1.00
+  E=-252.5 meV Pe5=0.43 S=-1.00
+  E=-257.6 meV Pe5=0.40 S=+1.00
+  E=+270.6 meV Pe5=0.33 S=+1.00
+  E=+278.6 meV Pe5=0.34 S=-1.00
+saved interlayer_kink_wavefunctions.png
+saved interlayer_kink_wavefunction_layers.png
+done in 11 s
+
+real	0m19,399s
+user	0m15,983s
+sys	0m4,927s

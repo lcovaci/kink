@@ -158,3 +158,46 @@ at other q the bulk band edges lie inside the global window).
 | `interlayer_kink_clean_metrics.json` | final metrics |
 | `interlayer_kink_edge_mass_clean_scan.json/.csv` / `..._scan.png` | edge-mass scan data and figure |
 | `interlayer_kink_*.json/.csv/.png` (older names) | K-point-calibrated study (U0 = 0.21 eV) |
+
+
+## Schematic and wavefunctions
+
+**Schematic** (`interlayer_kink_schematic.png`,
+`interlayer_kink_schematic.py`): (a) device cross-section along the
+armchair width showing the two layers, the interlayer potential
+(+U0 central domain, -U0 outer domains), the two walls, the edge mass
+strips, the top-layer exchange and bottom-layer SOC; (b) lattice zoom
+across the left domain wall with top/bottom layers and A/B
+sublattices; (c) profiles U(y) (U0=0.29 eV) and the edge mass region;
+(d) near-gap wall doublet levels at K (spin-down -75.57 meV, spin-up
+-51.98 meV, splitting 23.59 meV) and K' (degenerate at -63.35 meV,
+splitting 0.001 meV).
+
+**Wavefunctions** (`interlayer_kink_wavefunctions.py`,
+`interlayer_kink_wavefunctions.png`,
+`interlayer_kink_wavefunction_layers.png`, `_data.npz`,
+`_metrics.json`):
+
+| state | valley | E (meV) | spin | P_wall | w_top |
+|---|---|---|---|---|---|
+| near-gap doublet lower | K | -75.569 | down | 0.698 | 0.40 |
+| near-gap doublet upper | K | -51.979 | up | 0.691 | 0.41 |
+| near-gap doublet | K' | -63.351 | up | 0.673 | 0.45 |
+| near-gap doublet | K' | -63.349 | down | 0.710 | 0.38 |
+| armchair edge state (m_edge=0, removed) | K | +75.226 | down | 0.084 | 0.41 |
+
+* The near-gap doublet is localized on the two domain walls (wall
+  windows +-3 nm, plus a smooth tail into the domains) with a broad
+  density peaking near y ~ -2 to -3 nm; the K spin-down and spin-up
+  members have essentially the same orbital density (they differ only
+  in spin), while at K' the two degenerate members show a slight
+  left/right redistribution (spin-up peaks at y ~ -4.5 nm, spin-down at
+  y ~ -2.5 nm).
+* Layer-resolved profiles show the state is layer-balanced: the top
+  layer peaks on the outer side of the wall (y ~ -6.5 nm) and the
+  bottom layer on the inner side (y ~ -1.5 nm); P_top = 0.40-0.45
+  (bottom 0.55-0.60), consistent with the exchange/SOC coupling.
+* The armchair edge state at m_edge = 0 is localized within ~5-8 nm of
+  the ribbon edges (P_edge5 = 0.705; energy +75.23 meV in the gap).
+  With m_edge = -3 eV the edge-localized states move out of the gap to
+  |E| >= 204 meV, while the wall doublet is unchanged.

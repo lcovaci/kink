@@ -47,6 +47,8 @@ layer_soc_exchange_clean_dispersion.py  wall-only cleaned dispersion figure
 interlayer_kink_model.py     interlayer-potential kink-antikink model (gap 0.2 eV)
 interlayer_kink_optimize.py  landscape, tuning, geometry comparison, dispersion
 INTERLAYER_KINK_REPORT.md    summary of the interlayer-potential study
+interlayer_kink_schematic.py / .png        system schematic
+interlayer_kink_wavefunctions.py / .png / _layers.png  wavefunctions
 LAYER_SOC_EXCHANGE_REPORT.md summary of the layer-selective filter study
 proximitized_blg_ribbon.py   original pristine + kink demonstration
 blg_ribbon_bands.png         pristine bands and spin-resolved K/K' zooms
