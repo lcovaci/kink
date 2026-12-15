@@ -44,6 +44,9 @@ layered_model.py             layer-resolved SOC lattice + wall-doublet finder
 layer_soc_exchange_*.py      top-layer exchange + bottom-layer SOC study
 layer_soc_exchange_*.png/.json/.csv  scan, optimization and dispersion outputs
 layer_soc_exchange_clean_dispersion.py  wall-only cleaned dispersion figure
+interlayer_kink_model.py     interlayer-potential kink-antikink model (gap 0.2 eV)
+interlayer_kink_optimize.py  landscape, tuning, geometry comparison, dispersion
+INTERLAYER_KINK_REPORT.md    summary of the interlayer-potential study
 LAYER_SOC_EXCHANGE_REPORT.md summary of the layer-selective filter study
 proximitized_blg_ribbon.py   original pristine + kink demonstration
 blg_ribbon_bands.png         pristine bands and spin-resolved K/K' zooms
@@ -671,3 +674,22 @@ the edge potential shifts the edge band but does not empty the window.
 `layer_soc_exchange_final_dispersion_clean.png` shows only the wall
 states (colored, sized by wall weight) with edge/bulk states in faint
 gray.
+
+
+**Interlayer-potential kink-antikink (gap 0.2 eV).**  Replaces the
+staggered mass Delta(y) by an interlayer potential profile
+U(y) = U0[tanh((y-y0+W/2)/w)-tanh((y-y0-W/2)/w)-1], top layer +U/2,
+bottom -U/2, domains of opposite layer polarization (+U0/-U0), no
+staggered mass.  At K the bulk gap equals U0 - lambda_SV_bottom, so
+U0 = 0.2 eV + lambda_SV_bottom keeps the physical gap at 0.2 eV (2D
+bulk: valence -95 meV, conduction +105 meV at U0=0.21 eV and
+lambda_SV=10 meV).  The wall doublets are layer-balanced (w_top=0.50 at
+W=6, 0.43 at W=8) and more extended than in the mass kink (P_wall=0.67
+at W=8, 0.78 at W=6).  With top-layer exchange and bottom-layer SOC
+(lambda_SV=10 meV, 200 chains), the tuned optimum is W=8 nm, w=1.0 nm,
+Delta_Z=13.41 meV: ds(K)=22.88 meV, ds(K'')=0.06 meV (ratio 0.003),
+purity 1.00, P_wall 0.67, P_edge 0.002, centroid split 0.24 meV;
+W=6 nm, w=0.5 nm, Delta_Z=9.84 meV gives ds=19.85/0.04 meV with
+P_wall=0.78.  Details and dispersion in `INTERLAYER_KINK_REPORT.md`,
+`interlayer_kink_dispersion.png`.  Wall states occupy |E|<0.1 eV;
+bulk continuum starts at the dashed 0.2 eV gap edges.
