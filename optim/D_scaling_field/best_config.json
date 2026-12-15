@@ -1,0 +1,17 @@
+{
+ "config": "most robust from sections 1-4",
+ "n_chains": 200,
+ "F_meV_nm": 0.0,
+ "dV_meV": null,
+ "sigma_meV": 0.0,
+ "e_max_eV": 0.15,
+ "n_q": 101,
+ "q_max_nm-1": 0.5,
+ "valleys": ["K", "K'"],
+ "mass_kink": {"delta0_eV": 0.1, "width_nm": 0.5},
+ "lambda_sv_meV": 0.5,
+ "lambda_R_meV": 0.1,
+ "lambda_int_meV": 0.042,
+ "edge_potential_eV": 0.4,
+ "edge_width_nm": 1.0
+}
