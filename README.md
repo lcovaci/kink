@@ -49,6 +49,7 @@ interlayer_kink_optimize.py  landscape, tuning, geometry comparison, dispersion
 INTERLAYER_KINK_REPORT.md    summary of the interlayer-potential study
 interlayer_kink_schematic.py / .png        system schematic
 interlayer_kink_wavefunctions.py / .png / _layers.png  wavefunctions
+interlayer_kink_400chains.py / _dispersion.png / _wavefunctions.png  400-chain run
 LAYER_SOC_EXCHANGE_REPORT.md summary of the layer-selective filter study
 proximitized_blg_ribbon.py   original pristine + kink demonstration
 blg_ribbon_bands.png         pristine bands and spin-resolved K/K' zooms

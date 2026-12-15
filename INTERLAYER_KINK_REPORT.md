@@ -201,3 +201,45 @@ splitting 0.001 meV).
   the ribbon edges (P_edge5 = 0.705; energy +75.23 meV in the gap).
   With m_edge = -3 eV the edge-localized states move out of the gap to
   |E| >= 204 meV, while the wall doublet is unchanged.
+
+
+## Doubled ribbon width (400 chains, 85.3 nm, 3200 sites)
+
+`interlayer_kink_400chains.py` repeats the final clean configuration
+with **all parameters unchanged** and only the number of chains doubled
+(200 -> 400, width 42.7 -> 85.3 nm, 3200 sites):
+
+```
+U0 = 0.29 eV (true gap 0.2 eV), W = 8 nm, w = 1 nm,
+bottom lambda_SV = 10 meV, lambda_R = 0, lambda_int = 0.02 meV,
+top exchange Delta_Z = 14.40 meV, edge mass m_edge = -3 eV (1 nm),
+V_edge = 0.4 eV
+```
+
+(61 q-points per valley, GPU complex128 solver; `interlayer_kink_400chains_dispersion.png` /
+`_data.npz`, `_metrics.json`, `_wavefunctions.png` / `_data.npz`.)
+
+| quantity | 200 chains | 400 chains (same params) |
+|---|---|---|
+| width / sites | 42.7 nm / 1600 | 85.3 nm / 3200 |
+| ds(K) | 23.591 meV | 23.632 meV |
+| ds(K') | 0.001 meV | 0.218 meV |
+| E_lo / E_hi at K | -75.57 / -51.98 meV | -75.41 / -51.78 meV |
+| E_lo / E_hi at K' | -63.35 / -63.35 meV | -63.27 / -63.06 meV |
+| purity K / K' | 1.00 / 1.00 | 1.00 / 1.00 |
+| P_wall K / K' | 0.698 / 0.673 | 0.690 / 0.686 |
+| P_edge K / K' | 5e-4 / 8e-4 | 6e-7 / 1e-6 |
+| centroid split | 0.42 meV | 0.43 meV |
+| edge states in gap | 0 | 0 |
+| non-wall states in gap over q | 6 (all at bulk band edges) | 94 at K, 2 at K' (all within ~5 meV of the bulk band edges; no edge weight) |
+
+The wider ribbon gives the same wall doublet (ds(K) = 23.63 meV,
+purity 1, P_wall ~0.69), lower edge leakage (P_edge ~1e-6), and no
+armchair edge states in the gap.  Keeping the 200-chain tuning
+Delta_Z = 14.40 meV leaves a small K' splitting of 0.22 meV (ratio
+0.009); a tiny retune Delta_Z = 14.13 meV cancels it
+(ds(K)=23.42 meV, ds(K')=0.03 meV; checked on a small scan).  The
+wavefunction profiles are essentially identical to the 200-chain ones
+(`interlayer_kink_400chains_wavefunctions.png`), as expected since the
+wall states are localized within ~15 nm and the extra width only adds
+empty domain.
