@@ -174,12 +174,18 @@ def wall_states(rec, p_min=0.15, edge_guard=0.0, pkey="Pkink", ekey="Pedge"):
 
 
 def near_gap_doublet(rec, p_min=0.15, edge_guard=0.0, e_win=0.10,
-                     max_split=0.02, pkey="Pkink", ekey="Pedge"):
+                     max_split=0.005, pkey="Pkink", ekey="Pedge"):
     """Opposite-spin wall pair with mean energy closest to zero.
 
     ``pkey``/``ekey`` select the wall and edge weight arrays, so the
     same function can be used per wall of a kink-antikink geometry by
     passing e.g. ``pkey="Pwall_L", ekey="Pedge"``.
+
+    ``max_split`` (eV) caps the energy separation of the pair.  It must
+    stay small compared with the spacing between distinct wall
+    subbands (tens of meV): otherwise two unrelated wall levels with
+    opposite spin can be paired and produce a spurious ``ds``.  The
+    default is 5 meV, well above any genuine lambda_SV splitting.
 
     Returns dict(E_mean, ds, purity, Pkink, Pedge, S_low, S_high) or None.
     """
